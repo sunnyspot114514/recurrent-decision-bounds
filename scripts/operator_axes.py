@@ -5,6 +5,7 @@ import sys
 root=Path(sys.argv[1])
 rng=np.random.default_rng(12897)
 features=[]
+probes=[]
 with open(root/'gram') as src,open(root/'vectors','w') as dst:
     for i in range(int(sys.argv[2]) if len(sys.argv)>2 else 2404):
         G=np.zeros((24,24))
@@ -41,8 +42,10 @@ with open(root/'gram') as src,open(root/'vectors','w') as dst:
             x=d
             for _ in range(6):
                 x=K@x
+                if i>=2404 and len(sys.argv)>3:probes.append(x)
                 u=A@x
                 f.extend([np.sqrt(x@G@x),np.max(abs(u)),np.max(-u/m),np.max(u/m)])
             features.append(f)
     assert not src.read().strip()
 np.save(root/'features.npy',np.array(features))
+if probes:np.savetxt(root/'projected',probes)

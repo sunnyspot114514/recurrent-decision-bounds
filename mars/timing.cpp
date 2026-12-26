@@ -106,6 +106,28 @@ std::string test(int id,const std::string& line){
         }
         return out.str();
     }
+    if(mode=="curve"){
+        // Probe the early margin map on normalized projected directions.
+        for(int j=0;j<18;j++){
+            V e=validation.at((id-2404)*18+j);
+            double norm=sqrt(dot(e,e));assert(norm>0);
+            for(double step:{.05,.025}){
+                V u=e;
+                for(auto&x:u)x*=step/norm;
+                auto plus=run(st,u);
+                for(auto&x:u)x=-x;
+                auto minus=run(st,u);
+                out<<id<<','<<j<<','<<step;
+                for(int k=0;k<64;k++)if(k!=a&&(mask>>k&1)){
+                    double g=z[a]-z[k];
+                    double gp=plus[a]-plus[k],gm=minus[a]-minus[k];
+                    out<<','<<(.5*(gp+gm)-g)*norm*norm/(step*step);
+                }
+                out<<'\n';
+            }
+        }
+        return out.str();
+    }
     auto base=trace;
     std::ofstream binary;
     if(joint){
@@ -189,7 +211,7 @@ int main(int argc,char**argv){
     assert(fresh||input.size()==1124);
     std::vector<std::string> data(input.size());
     int split=joint?2404:op?1636:(fresh?1124:768);
-    int start=mode=="test"?split:0,end=mode=="train"?split:int(input.size());
+    int start=(mode=="test"||mode=="curve")?split:0,end=mode=="train"?split:int(input.size());
     #pragma omp parallel for schedule(dynamic)
     for(int i=start;i<end;i++) data[i]=test(i,input[i]);
     for(auto& row:data)std::cout<<row;

@@ -121,6 +121,12 @@ python3 scripts/return_summary.py
 
 [时变判据与实验](docs/JOINT.zh-CN.md) · [评分](results/joint/scores.csv) · [轨迹误差](results/joint/trajectories.csv)
 
+## 11. 二阶修正对直接外推的影响
+
+在 768 个新棋局的 2,684 次首次改选中，冻结算子的步数命中率从 4.81% 升到 6.22%，同时增加 154 次误报。联合轨迹直接法加入二阶修正前后均为 **10.88%**。同样报警 2,512 次，训练后的分类器命中 439 次，联合轨迹二阶法命中 292 次。
+
+[二阶判据与实验](docs/QUADRATIC.zh-CN.md) · [完整评分](results/quadratic/scores.csv) · [等报警预算](results/quadratic/budget.csv)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。

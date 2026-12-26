@@ -23,6 +23,11 @@ if (base/'results/joint/prefixes.csv').exists():
     joint=prefixes(base/'results/joint/prefixes.csv')
     assert seq==joint[:2404] and len(joint)==3172
     seq=joint
+has_quad=(base/'results/quadratic/prefixes.csv').exists()
+if has_quad:
+    quad=prefixes(base/'results/quadratic/prefixes.csv')
+    assert quad[:2404]==seq[:2404] and len(quad)==3172 and len(seq)==3172
+    seq+=quad[2404:]
 seen=set()
 for i,prefix in enumerate(seq):
     s=({(3,4),(4,3)},{(3,3),(4,4)})
@@ -30,7 +35,7 @@ for i,prefix in enumerate(seq):
     key=canonical(s)
     if i>=1124:assert key not in seen
     seen.add(key)
-for key in ['timing','snapshot']+(['operator'] if len(seq)>=2404 else [])+(['joint'] if len(seq)==3172 else []):
+for key in ['timing','snapshot']+(['operator'] if len(seq)>=2404 else [])+(['joint'] if len(seq)>=3172 else [])+(['quadratic'] if has_quad else []):
     root=base/'results'/key
     e=np.loadtxt(root/('early.csv' if key=='timing' else 'eligibility.csv'),delimiter=',')
     if key=='timing':e=e[e[:,0]>=768]

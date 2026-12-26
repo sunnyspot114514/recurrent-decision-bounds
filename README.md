@@ -121,6 +121,12 @@ On 768 fresh boards, the joint trajectory classifier predicted the exact step in
 
 [Time-varying criterion and experiments](docs/JOINT.md) · [Scores](results/joint/scores.csv) · [Trajectory errors](results/joint/trajectories.csv)
 
+## 11. Quadratic corrections to direct forecasts
+
+Across 2,684 first changes on 768 new boards, frozen-operator timing accuracy rose from 4.81% to 6.22% with 154 additional false positives. Joint direct timing accuracy stayed at **10.88%**. At 2,512 alerts each, the trained classifier hit the exact step 439 times versus 292 for the quadratic joint rule.
+
+[Quadratic criterion and experiments](docs/QUADRATIC.md) · [Scores](results/quadratic/scores.csv) · [Matched budgets](results/quadratic/budget.csv)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.

@@ -1,0 +1,6 @@
+method,reference,shared_alerts,retimed_net,new_alerts,new_exact,retired_alerts,retired_exact
+joint2,joint1,2472,-2,40,6,56,4
+block2,joint1,2465,3,49,4,63,5
+frozen2,frozen1,1572,22,515,28,230,12
+frozen2_small,frozen1,1568,23,511,27,234,13
+clean2,clean1,3331,14,169,17,150,13
