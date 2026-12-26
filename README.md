@@ -103,6 +103,12 @@ bash mars/return.sh ../mars
 python3 scripts/return_summary.py
 ```
 
+## 8. Can step 3 predict the first changed move?
+
+On 512 fresh boards, 689 maximum-gain interventions changed the move at least once at steps 4–9. **482 agreed again by step 9.** Endpoint-only evaluation would miss about 70% of the events. The paired step-3 snapshot and the direction-and-radius baseline both predicted the exact first step in 27.87% of those 689 events.
+
+[Protocol and reproduction](docs/TIMING.md) · [Fresh scores](results/snapshot/scores.csv) · [Forecasts](results/snapshot/predictions.csv)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.

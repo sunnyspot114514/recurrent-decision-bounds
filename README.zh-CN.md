@@ -103,6 +103,12 @@ bash mars/return.sh ../mars
 python3 scripts/return_summary.py
 ```
 
+## 8. 第 3 步能否预测首次改选？
+
+在 512 个新棋局中，最大增益方向有 689 次干预在第 4 至 9 步改变走法，其中 **482 次到第 9 步恢复一致**。只看终点会漏掉约七成事件。仅用第 3 步成对状态快照和只用方向类别与半径，两者在这 689 次事件中预测首次改选步数的命中率均为 27.87%。
+
+[预测条件与实验](docs/TIMING.zh-CN.md) · [新棋局评分](results/snapshot/scores.csv) · [逐次预测](results/snapshot/predictions.csv)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。

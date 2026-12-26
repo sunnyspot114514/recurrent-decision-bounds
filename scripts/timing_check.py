@@ -1,0 +1,37 @@
+"""Verify the board split, early-only filtering, endpoints and paired event counts."""
+import csv
+from pathlib import Path
+import numpy as np
+from check import play
+from timing_fit import labels
+base=Path(__file__).resolve().parents[1]
+def canonical(s):
+    def sym(p,k):
+        x,y=p
+        if k&1:x,y=y,x
+        return (7-x if k&2 else x,7-y if k&4 else y)
+    return min(tuple(tuple(sorted(sym(p,k) for p in color)) for color in s) for k in range(8))
+def prefixes(path):
+    with path.open() as f:return [r['prefix'] for r in csv.DictReader(f)]
+seq=prefixes(base/'results/snapshot/prefixes.csv')
+assert seq[:1124]==prefixes(base/'mars/policy.csv') and len(seq)==1636
+seen=set()
+for i,prefix in enumerate(seq):
+    s=({(3,4),(4,3)},{(3,3),(4,4)})
+    for j in range(0,32,2):s=play(s,prefix[j:j+2])
+    key=canonical(s)
+    if i>=1124:assert key not in seen
+    seen.add(key)
+for key in ['timing','snapshot']:
+    root=base/'results'/key
+    e=np.loadtxt(root/('early.csv' if key=='timing' else 'eligibility.csv'),delimiter=',')
+    if key=='timing':e=e[e[:,0]>=768]
+    mask=e[:,5]==e[:,6]
+    y=labels(root/'test.csv',e)[mask]
+    pred=np.loadtxt(root/'predictions.csv',delimiter=',',skiprows=1)
+    assert np.array_equal(e[mask,:4],pred[:,:4])
+    raw=np.loadtxt(root/'test.csv',delimiter=',').reshape(-1,6,12,7)
+    flags=(raw[:,:,:,5]!=raw[:,:,:,6]).transpose(0,2,1).reshape(-1,6)[mask]
+    assert np.array_equal(np.where(flags.any(1),4+flags.argmax(1),10),y)
+    print(key,'first counts',np.bincount(y)[4:],'early transient only',sum((y<10)&~flags[:,5]))
+    print('by axis',[(int(sum((pred[:,1]==a)&(y<10))),int(sum(pred[:,1]==a))) for a in range(3)])
