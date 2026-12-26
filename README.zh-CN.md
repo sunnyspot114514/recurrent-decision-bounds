@@ -139,6 +139,12 @@ python3 scripts/return_summary.py
 
 [推导与回放](docs/STRUCTURED.zh-CN.md) · [覆盖率](results/structured/summary.csv) · [等报警预算](results/structured/budget.csv)
 
+## 14. 决策边界的穿越速度、曲率与首次改选时间
+
+同为 2,911 次报警，在 2,721 次真实改选中，加入有符号分差与速度后精确命中从 527 增至 542 次，再加曲率降至 533 次。15 次增益的配对区间包含零。标量时间界通过 27,084 组检查，校准后的球面模型仍无法保证六步内一定改选。
+
+[时间界与回放](docs/CROSSING.zh-CN.md) · [等报警预算](results/crossing/scores.csv) · [步号对照](results/crossing/controlled.csv)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。

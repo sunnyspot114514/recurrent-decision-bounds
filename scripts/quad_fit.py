@@ -71,11 +71,19 @@ stats=moments(root)
 weights=[fit(stats,k) for k in range(4)]
 block=residual_fit(weights[3])
 joint=[];direct=[]
+save_signal='crossing' in sys.argv[2:]
+if save_signal:
+    from crossing_signal import signal
+    signals=[]
 for i in range(TOTAL):
     w=weights[i%3 if i<N else 3]
     sq,z,c,d=forecast(root,i,w)
     a,b,gap=describe(c,d,z)
     joint.append(np.column_stack([a,b]))
+    if save_signal:
+        joint_scores=np.concatenate([c[:,None,:,0],c[:,None,:,0]+d[...,0].transpose(1,0,2)],axis=1)
+        z_scores=np.stack([(inputs(sq,z[j:j+1])[0]@w[0][:,::73]).T for j in range(13)],axis=1)
+        signals.append(np.hstack([signal(z[None,...,0]),signal(joint_scores),signal(z_scores)]))
     if i<N:continue
     # Linear counterfactual plus half the change of its coefficients along the displacement.
     ds=z[1:,:,1:]-z[:1,:,1:]
@@ -105,3 +113,6 @@ pred=np.column_stack([frozen_pred,np.vstack(direct)])[ok[~tr]]
 header='board,axis,radius,sign,frozen1,frozen2,frozen2_small,joint1,joint2,block2,clean1,clean2,p4,p5,p6,p7,p8,p9,p10'
 np.savetxt(root/'predictions.csv',np.column_stack([e[test,:4],pred,p]),fmt='%.10g',delimiter=',',header=header,comments='')
 np.savetxt(root/'eligibility.csv',e[~tr,:7],fmt='%.10g',delimiter=',')
+
+if save_signal:
+    np.savez(root/'cross_features.npz',base=f,signals=np.vstack(signals))

@@ -139,6 +139,12 @@ Signed move contrasts certified one step in 134 of 8,716 interventions, up from 
 
 [Derivation and replay](docs/STRUCTURED.md) · [Coverage](results/structured/summary.csv) · [Matched budgets](results/structured/budget.csv)
 
+## 14. Timing errors at the decision boundary
+
+At 2,911 alerts each, adding signed margins and speed raised exact hits from 527 to 542 of 2,721 first changes. Adding curvature gave 533. The paired interval for the 15-hit gain includes zero. The sharp scalar timing bound passed 27,084 checks, but the calibrated sphere envelope forced no change within six steps.
+
+[Timing theorem and replay](docs/CROSSING.md) · [Equal budgets](results/crossing/scores.csv) · [Step controls](results/crossing/controlled.csv)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.

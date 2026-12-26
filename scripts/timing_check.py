@@ -38,6 +38,11 @@ if has_structured:
     st=prefixes(base/'results/structured/prefixes.csv')
     assert st[:2404]==seq[:2404] and len(st)==3172 and len(seq)==4708
     seq+=st[2404:]
+has_crossing=(base/'results/crossing/prefixes.csv').exists()
+if has_crossing:
+    cr=prefixes(base/'results/crossing/prefixes.csv')
+    assert cr[:2404]==seq[:2404] and len(cr)==3172 and len(seq)==5476
+    seq+=cr[2404:]
 seen=set()
 for i,prefix in enumerate(seq):
     s=({(3,4),(4,3)},{(3,3),(4,4)})
@@ -45,7 +50,7 @@ for i,prefix in enumerate(seq):
     key=canonical(s)
     if i>=1124:assert key not in seen
     seen.add(key)
-for key in ['timing','snapshot']+(['operator'] if len(seq)>=2404 else [])+(['joint'] if len(seq)>=3172 else [])+(['quadratic'] if has_quad else [])+(['horizon'] if has_horizon else [])+(['structured'] if has_structured else []):
+for key in ['timing','snapshot']+(['operator'] if len(seq)>=2404 else [])+(['joint'] if len(seq)>=3172 else [])+(['quadratic'] if has_quad else [])+(['horizon'] if has_horizon else [])+(['structured'] if has_structured else [])+(['crossing'] if has_crossing else []):
     root=base/'results'/key
     e=np.loadtxt(root/('early.csv' if key=='timing' else 'eligibility.csv'),delimiter=',')
     if key=='timing':e=e[e[:,0]>=768]
