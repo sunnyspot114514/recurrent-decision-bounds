@@ -1,0 +1,7 @@
+verified pairs 32
+longest recorded suffix 56 moves
+first moves d3 c4
+shared legal moves 2
+winners a4 c8
+gaps 0.18347501754760742 0.18357014656066895
+minimum logit sup distance 0.18352258205413818

@@ -1,2 +1,140 @@
-# recurrent-decision-bounds
-Decision memory, precision bounds and selective contraction in recurrent systems, with internal interventions on MarsMV4.
+# Recurrent Decision Bounds
+
+[🇺🇸 English](README.md) | [🇨🇳 中文说明](README.zh-CN.md)
+
+**How many bits must a recurrent system retain to make the same decisions after a future input?**
+
+This research archive studies three costs that can differ sharply. A history can be encoded by the answers it must support, a numerical trajectory can be stored on a fixed grid, and a distributed model can exchange messages at specified precision.
+
+## 1. Future decisions determine the information required at a cut
+
+Fix a set of input histories. After a state is encoded, a decoder receives a continuation and must return the reference decision. If every continuation is valid for every history and there is no free side information, the exact fixed width is $\lceil\log_2 M\rceil$ bits for M distinct rows of answers. Two rows that disagree on any common request cannot share a code. Sending a row index attains this bound with a free lookup table.
+
+**MarsMV4 policy test.** The same 1,124 legal histories are used throughout. STOP asks for the present move. Each added request asks for a response after one legal continuation.
+
+| Requests available to the decoder | Distinct response rows | Minimum bits |
+|---|---:|---:|
+| STOP | 51 | 6 |
+| + g4 | 561 | 10 |
+| + g3 | 862 | 10 |
+| + g5 | 992 | 10 |
+| + g6 | 1,042 | **11** |
+
+A 10-bit code must fail at least one request on **18 of the 1,124 histories**. If the current decision is supplied for free, 6 additional bits suffice. A free copy of the board reduces the message cost to zero.
+
+[Proof and side information](docs/BOUNDS.md) · [Recorded output](results/policy.txt) · [Policy table](mars/policy.csv)
+
+## 2. Contraction can increase the precision required by a fixed grid
+
+For binary inputs, start at zero and update $x_t=(x_{t-1}+(2^k-1)u_t)/2^k$. Ask threshold questions at the midpoints between adjacent reachable states. An arbitrary representation needs T bits. With downward truncation at every step and the original comparisons, the exact minimum is **k(T−1)+1 fractional bits**.
+
+| Horizon | Contraction factor | History code | Truncated grid |
+|---:|---:|---:|---:|
+| 12 | 1/2 | 12 | 12 |
+| 12 | 1/4 | 12 | 23 |
+| 12 | 1/16 | 12 | 45 |
+| 12 | 1/64 | 12 | 67 |
+
+The query family can resolve exponentially small differences. For a nonlinear ReLU recurrence at T=10, full enumeration gives 10 bits for history coding and 19 for the prescribed grid. A separate pilot covers five initializations each of tanh RNNs and GRUs.
+
+[Derivation](docs/BOUNDS.md) · [Integer and neural checks](results/recurrent.txt) · [Rational checks](results/contractive.txt)
+
+## 3. Five boards exclude 380 cheaper communication schedules
+
+For the frozen MarsMV4 CPU model, we quantize only remote spin vectors used by microscopic attention. Each octahedral coordinate uses a bits for three steps and b bits for six. Five legal boards jointly rule out every nonnegative integer allocation with $a+2b<38$. The allocation (14,12) preserves the exact move on 6,466 tested boards.
+
+| Objective | Minimum on the test set |
+|---|---:|
+| Fixed two-stage message, average bits per spin | 76/3 |
+| Same precision in both phases, bits per spin | 28 |
+
+These are costs of one specific codec. The 11-bit result above counts history information in a separate streaming task. [Evidence and code](mars/precision/) · [Spatial cut argument](docs/BOUNDS.md)
+
+## 4. Exactly 57 placements for a literal history window
+
+Two legal histories begin with d3 and c4, then share 56 placements and the same legal mask. The CPU policy chooses a4 and c8 respectively. With the move count and the current legal mask supplied, a 57-placement window always suffices on pass-free histories. This is a window length, not a bit count.
+
+[Witness and vector noise bound](docs/SUFFIX.md) · [All-horizon precision proofs](docs/PRECISION.md) · [Exact integer checks](results/precision-rate.txt)
+
+## 5. Sharp tradeoff between contraction and robust memory
+
+[Theorem and proof](docs/CAPACITY.md) give the zero-error capacity under bounded errors in the maximum norm. The table shows maximum safe delays for 16 cues in two dimensions with initial side 2 and per-step error 1/1024. All five seeds agree within each setting.
+
+| Lipschitz limit | Class optimum | tanh | Leaky tanh |
+|---|---|---|---|
+| 0.90 | 33 | 27 | 30 |
+| 0.95 | 56 | 39 | 45 |
+| 0.99 | 147 | 60 | 73 |
+
+The [external memory benchmark](results/memory/policy_memory.csv) with MarsMV4 decisions at 0.95 and the same error budget supports 41 steps for the current move and 18 for all five queries. This measures only the external store.
+
+## 6. Selective contraction inside MarsMV4
+
+[Proof and protocol](docs/SELECTIVE.md) separate gap insensitivity from state contraction. Across 256 boards, the 23-dimensional gap kernel within a 24-dimensional probe has 4 to 11 contracting dimensions, median 7. The [measurements](results/internal/summary.csv) below use radius 0.1 and nine updates.
+
+| Direction | Median gain | Move changes |
+|---|---|---|
+| Gap gradient | 2.535 | 59/512 |
+| Minimum in kernel | 0.643 | 0/512 |
+| Maximum in kernel | 3.364 | 0/512 |
+| Random in kernel | 1.497 | 0/512 |
+
+Reproduction requires the upstream checkout and weights, AVX2/FMA, OpenMP and NumPy.
+
+```bash
+bash mars/internal.sh ../mars
+python3 scripts/internal_summary.py
+```
+
+## 7. Can an early silent direction change a later move?
+
+[Theory and interventions](docs/RETURN.md) use all legal margins. Select the largest state gain within the early first-order kernel using only the first three updates. Count boards with at least one sign preserving the diagnostic step-3 winner while changing the normal step-9 winner.
+
+| Radius | Delayed changes | Of those, same clean winner at both times |
+|---|---|---|
+| 0.1 | 6/256 | 1 |
+| 0.5 | 26/256 | 7 |
+| 1.0 | 48/256 | 17 |
+
+Contracting directions can also change decisions. [Local predictions](results/return/forecast.csv) use late derivatives.
+
+```bash
+bash mars/return.sh ../mars
+python3 scripts/return_summary.py
+```
+
+## Methods and reproducibility
+
+Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.
+
+```bash
+python3 scripts/check.py
+python3 scripts/certificate.py
+python3 scripts/recurrent.py
+python3 scripts/contractive.py
+python3 scripts/precision_rate.py
+python3 scripts/alternating.py
+python3 scripts/suffix.py
+python3 scripts/noise.py
+python3 scripts/mars_memory.py
+python3 scripts/train_memory.py results/memory
+python3 scripts/check_memory.py
+```
+
+| File | Purpose |
+|---|---|
+| [docs/BOUNDS.md](docs/BOUNDS.md) | Proofs, assumptions and error bounds |
+| [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) | Experimental design and C++ reproduction |
+| [docs/SOURCES.md](docs/SOURCES.md) | Related work and scope |
+| [mars/LICENSE](mars/LICENSE) | Upstream terms for MarsMV4 material and derived benchmarks |
+
+## Research context
+
+This project extends [Algebraic Information Complexity](https://github.com/sunnyspot114514/algebraic-information-complexity) to decisions made after a time cut. It uses classical zero-error graph coloring and distinguishable continuations. Arithmetic tensor geometry motivates the spatial accounting.
+
+## Limitations
+
+- Working research archive. The mathematical arguments have not undergone peer review or formal proof verification. No priority claim is made.
+- Exact finite results depend on the domain, interface, fixed decision rule and numerical implementation. Preserving reference decisions does not establish their correctness.
+- No universal positive precision bound applies to every recurrent network. A constant output needs zero information.
+- Hardware speed, training costs and full-game strength were not measured. Upstream weights and executables are excluded. The MarsMV4 material and derived benchmarks are subject to [MITNC-1.0](mars/LICENSE).

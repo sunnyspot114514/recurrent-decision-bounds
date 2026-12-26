@@ -1,0 +1,9 @@
+suffix length 56 initial distance bound 1
+rho final_only repeated
+1/2 57 57
+3/4 24 26
+9/10 9 12
+19/20 5 9
+99/100 1 7
+1 1 6
+1000 rational boundary checks passed

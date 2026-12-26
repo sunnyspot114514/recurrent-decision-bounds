@@ -1,0 +1,11 @@
+prefixes 1124 queries ['stop', 'g4', 'g3', 'g5', 'g6'] responses 5620
+['stop'] 51 classes 6 bits
+['stop', 'g4'] 561 classes 10 bits
+['stop', 'g4', 'g3'] 862 classes 10 bits
+['stop', 'g4', 'g3', 'g5'] 992 classes 10 bits
+['stop', 'g4', 'g3', 'g5', 'g6'] 1042 classes 11 bits
+STOP supplied free 62 classes in largest fiber 6 bits
+10-bit whole-row failures 18
+gap >= 0.0001 1124 rows 1042 classes
+gap >= 0.001 1119 rows 1037 classes
+gap >= 0.01 1079 rows 998 classes

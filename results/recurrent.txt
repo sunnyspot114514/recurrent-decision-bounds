@@ -1,0 +1,16 @@
+k 1 minimum grid bits for T=1..12 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+k 2 minimum grid bits for T=1..12 [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23]
+k 3 minimum grid bits for T=1..12 [1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34]
+k 4 minimum grid bits for T=1..12 [1, 5, 9, 13, 17, 21, 25, 29, 33, 37, 41, 45]
+k 5 minimum grid bits for T=1..12 [1, 6, 11, 16, 21, 26, 31, 36, 41, 46, 51, 56]
+k 6 minimum grid bits for T=1..12 [1, 7, 13, 19, 25, 31, 37, 43, 49, 55, 61, 67]
+tanh 0 classes 61 cut bits 6 grid per coordinate 12 grid total 36
+tanh 1 classes 7 cut bits 3 grid per coordinate 13 grid total 39
+tanh 2 classes 1 cut bits 0 grid per coordinate 2 grid total 6
+tanh 3 classes 39 cut bits 6 grid per coordinate 12 grid total 36
+tanh 4 classes 2 cut bits 1 grid per coordinate 1 grid total 3
+GRU 0 classes 22 cut bits 5 grid per coordinate 12 grid total 36
+GRU 1 classes 6 cut bits 3 grid per coordinate 6 grid total 18
+GRU 2 classes 14 cut bits 4 grid per coordinate 11 grid total 33
+GRU 3 classes 1 cut bits 0 grid per coordinate 2 grid total 6
+GRU 4 classes 8 cut bits 3 grid per coordinate 10 grid total 30
