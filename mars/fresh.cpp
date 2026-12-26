@@ -24,6 +24,7 @@ Key canonical(Othello8State s){
     return best;
 }
 int main(int argc,char** argv){
+    bool joint=argc==2&&std::string(argv[1])=="joint";
     bool extra=argc==2&&std::string(argv[1])=="operator";
     std::set<Key> seen;
     std::string line;
@@ -34,9 +35,9 @@ int main(int argc,char** argv){
         for(int i=0;i<32;i+=2)s=s.Apply(line[i]-'a'+8*(line[i+1]-'1'));
         seen.insert(canonical(s));std::cout<<line.substr(0,32)<<"\n";++n;
     }
-    assert(n==(extra?1636:1124));
-    std::mt19937_64 rng(extra?971523:540192);
-    while(n<(extra?2404:1636)){
+    assert(n==(joint?2404:extra?1636:1124));
+    std::mt19937_64 rng(joint?785921:extra?971523:540192);
+    while(n<(joint?3172:extra?2404:1636)){
         auto s=Othello8State::Initial();
         std::string prefix;
         for(int t=0;t<16;t++){

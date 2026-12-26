@@ -6,7 +6,7 @@ root=Path(sys.argv[1])
 rng=np.random.default_rng(12897)
 features=[]
 with open(root/'gram') as src,open(root/'vectors','w') as dst:
-    for i in range(2404):
+    for i in range(int(sys.argv[2]) if len(sys.argv)>2 else 2404):
         G=np.zeros((24,24))
         rows=[]
         for j in range(24):

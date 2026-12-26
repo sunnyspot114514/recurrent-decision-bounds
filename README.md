@@ -115,6 +115,12 @@ We estimated a local operator from perturbation responses at steps 2 and 3 and e
 
 [Derivation and reproduction](docs/OPERATOR.md) · [Scores](results/operator/scores.csv)
 
+## 10. Joint forecasts of clean states, perturbations and margin drift
+
+On 768 fresh boards, the joint trajectory classifier predicted the exact step in **33.48%** of 2,679 first disagreements versus 28.70% for snapshot plus operator. The paired gain was 4.78 percentage points (95% interval 2.65 to 7.00). Forecasting the clean trajectory with fixed perturbations reached 32.25%. Direct comparison of extrapolated moves reached 9.85%.
+
+[Time-varying criterion and experiments](docs/JOINT.md) · [Scores](results/joint/scores.csv) · [Trajectory errors](results/joint/trajectories.csv)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.

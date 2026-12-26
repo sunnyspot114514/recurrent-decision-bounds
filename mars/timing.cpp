@@ -11,7 +11,7 @@ using namespace marsv4::cpu;
 using V=std::vector<double>;
 static CpuV4Model model;
 static int dim=24;
-static bool fresh=false,op=false;
+static bool fresh=false,op=false,joint=false;
 static thread_local int stop_at=9;
 static std::string mode;
 static std::vector<V> validation;
@@ -107,10 +107,25 @@ std::string test(int id,const std::string& line){
         return out.str();
     }
     auto base=trace;
+    std::ofstream binary;
+    if(joint){
+        binary.open(mode+"_"+std::to_string(id)+".bin",std::ios::binary);
+        assert(binary);
+    }
+    auto record=[&](const V& scores,const V& spins){
+        if(!joint)return;
+        for(int sq=0;sq<64;sq++)if(mask>>sq&1){
+            float row[74];row[0]=sq;row[1]=scores[sq];
+            for(int k=0;k<72;k++)row[2+k]=spins[64*k+sq];
+            binary.write(reinterpret_cast<const char*>(row),sizeof(row));
+        }
+        assert(binary);
+    };
     bool early=mode=="early";
     for(int t=early?3:4;t<=(early?3:9);t++){
         stop_at=t;
         auto clean=early?z:run(st,{});
+        record(clean,trace.back());
         int w=winner(clean,mask);
         if(t==9&&!fresh)assert(w==move(33));
         for(int j=0;j<3;j++)for(double r:{.5,1.})for(int sign:{1,-1}){
@@ -118,6 +133,7 @@ std::string test(int id,const std::string& line){
             assert(std::abs(dot(e,e)-1)<1e-8);
             for(auto&v:e)v*=sign*r;
             auto y=run(st,e);
+            record(y,trace.back());
             int m=winner(y,mask);
             out<<id<<','<<j<<','<<r<<','<<sign<<','<<t<<','<<w<<','<<m;
             if(early){
@@ -163,15 +179,16 @@ int main(int argc,char**argv){
             validation.push_back(row);
         }
     }
-    InitHostGeoTables();model.Load("weights/marsv4_champion.mars");
+    InitHostGeoTables();model.Load(argc>3?argv[3]:"weights/marsv4_champion.mars");
     assert(model.sp.K1==3&&model.sp.K2==6&&model.sp.H==24);
     std::string line;std::getline(std::cin,line);std::vector<std::string> input;
     while(std::getline(std::cin,line))input.push_back(line);
-    op=input.size()==2404;
+    joint=input.size()==3172;
+    op=joint||input.size()==2404;
     fresh=op||input.size()==1636;
     assert(fresh||input.size()==1124);
     std::vector<std::string> data(input.size());
-    int split=op?1636:(fresh?1124:768);
+    int split=joint?2404:op?1636:(fresh?1124:768);
     int start=mode=="test"?split:0,end=mode=="train"?split:int(input.size());
     #pragma omp parallel for schedule(dynamic)
     for(int i=start;i<end;i++) data[i]=test(i,input[i]);

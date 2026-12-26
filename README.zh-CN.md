@@ -115,6 +115,12 @@ python3 scripts/return_summary.py
 
 [推导与复现](docs/OPERATOR.zh-CN.md) · [逐组评分](results/operator/scores.csv)
 
+## 10. 同时预测干净轨迹、扰动与走法分差
+
+在 768 个新棋局上重测所有方法。第 3 步后发生的 2,679 次首次改选中，联合轨迹分类器的步数命中率为 **33.48%**，快照加局部算子为 28.70%。配对提升 4.78 个百分点，95% 区间为 2.65 至 7.00 个百分点。只预测干净轨迹并保持扰动不变时为 32.25%。直接比较外推走法的命中率为 9.85%。
+
+[时变判据与实验](docs/JOINT.zh-CN.md) · [评分](results/joint/scores.csv) · [轨迹误差](results/joint/trajectories.csv)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。
