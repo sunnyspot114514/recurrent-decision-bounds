@@ -15,6 +15,10 @@ def prefixes(path):
     with path.open() as f:return [r['prefix'] for r in csv.DictReader(f)]
 seq=prefixes(base/'results/snapshot/prefixes.csv')
 assert seq[:1124]==prefixes(base/'mars/policy.csv') and len(seq)==1636
+if (base/'results/operator/prefixes.csv').exists():
+    op=prefixes(base/'results/operator/prefixes.csv')
+    assert seq==op[:1636] and len(op)==2404
+    seq=op
 seen=set()
 for i,prefix in enumerate(seq):
     s=({(3,4),(4,3)},{(3,3),(4,4)})
@@ -22,7 +26,7 @@ for i,prefix in enumerate(seq):
     key=canonical(s)
     if i>=1124:assert key not in seen
     seen.add(key)
-for key in ['timing','snapshot']:
+for key in ['timing','snapshot']+(['operator'] if len(seq)==2404 else []):
     root=base/'results'/key
     e=np.loadtxt(root/('early.csv' if key=='timing' else 'eligibility.csv'),delimiter=',')
     if key=='timing':e=e[e[:,0]>=768]

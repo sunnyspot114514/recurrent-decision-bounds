@@ -109,6 +109,12 @@ python3 scripts/return_summary.py
 
 [预测条件与实验](docs/TIMING.zh-CN.md) · [新棋局评分](results/snapshot/scores.csv) · [逐次预测](results/snapshot/predictions.csv)
 
+## 9. 局部动力学算子与状态快照
+
+用第 2、3 步的扰动响应估计局部更新算子，在 768 个新棋局上与状态快照配对比较。2,609 次首次改选中，快照、算子、二者合用的精确步数命中率分别为 **31.47%、28.44%、31.35%**。合用带来的小幅概率改善主要来自判断是否发生改选。
+
+[推导与复现](docs/OPERATOR.zh-CN.md) · [逐组评分](results/operator/scores.csv)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。

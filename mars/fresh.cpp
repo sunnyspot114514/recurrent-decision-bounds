@@ -23,7 +23,8 @@ Key canonical(Othello8State s){
     }
     return best;
 }
-int main(){
+int main(int argc,char** argv){
+    bool extra=argc==2&&std::string(argv[1])=="operator";
     std::set<Key> seen;
     std::string line;
     std::getline(std::cin,line);std::cout<<"prefix\n";
@@ -33,9 +34,9 @@ int main(){
         for(int i=0;i<32;i+=2)s=s.Apply(line[i]-'a'+8*(line[i+1]-'1'));
         seen.insert(canonical(s));std::cout<<line.substr(0,32)<<"\n";++n;
     }
-    assert(n==1124);
-    std::mt19937_64 rng(540192);
-    while(n<1636){
+    assert(n==(extra?1636:1124));
+    std::mt19937_64 rng(extra?971523:540192);
+    while(n<(extra?2404:1636)){
         auto s=Othello8State::Initial();
         std::string prefix;
         for(int t=0;t<16;t++){

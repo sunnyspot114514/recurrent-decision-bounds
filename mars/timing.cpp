@@ -11,7 +11,7 @@ using namespace marsv4::cpu;
 using V=std::vector<double>;
 static CpuV4Model model;
 static int dim=24;
-static bool fresh=false;
+static bool fresh=false,op=false;
 static thread_local int stop_at=9;
 static std::string mode;
 static std::vector<V> validation;
@@ -76,17 +76,32 @@ std::string test(int id,const std::string& line){
     for(auto&v:basis){double n=sqrt(dot(v,v));assert(n>0);for(auto&x:v)x/=n;}
     std::ostringstream out;out.precision(10);
     if(mode=="fit"){
-        std::vector<V> diff;
+        std::vector<V> diff,prev;
         double r=.025;
         for(int j=0;j<24;j++){
-            V e(24);e[j]=r;auto plus=run(st,e);auto v=trace.back();
+            V e(24);e[j]=r;auto plus=run(st,e);auto v=trace.back();auto u=trace[2];
             e[j]=-r;auto minus=run(st,e);
             for(int i=0;i<N;i++)v[i]=(v[i]-trace.back()[i])/(2*r);
+            if(op){
+                for(int i=0;i<N;i++)u[i]=(u[i]-trace[2][i])/(2*r);
+                prev.push_back(u);
+            }
             diff.push_back(v);
             out<<id<<','<<j;
             for(int k=0;k<64;k++)if(k!=a&&(mask>>k&1))
                 out<<','<<((plus[a]-plus[k])-(minus[a]-minus[k]))/(2*r);
             for(auto&d:diff)out<<','<<dot(v,d);
+            out<<'\n';
+        }
+        if(op){
+            for(int j=0;j<24;j++){
+                out<<id<<','<<j;
+                for(auto&u:prev)out<<','<<dot(prev[j],u);
+                for(auto&v:diff)out<<','<<dot(prev[j],v);
+                out<<'\n';
+            }
+            out<<id;
+            for(int k=0;k<64;k++)if(k!=a&&(mask>>k&1))out<<','<<z[a]-z[k];
             out<<'\n';
         }
         return out.str();
@@ -152,10 +167,11 @@ int main(int argc,char**argv){
     assert(model.sp.K1==3&&model.sp.K2==6&&model.sp.H==24);
     std::string line;std::getline(std::cin,line);std::vector<std::string> input;
     while(std::getline(std::cin,line))input.push_back(line);
-    fresh=input.size()==1636;
+    op=input.size()==2404;
+    fresh=op||input.size()==1636;
     assert(fresh||input.size()==1124);
     std::vector<std::string> data(input.size());
-    int split=fresh?1124:768;
+    int split=op?1636:(fresh?1124:768);
     int start=mode=="test"?split:0,end=mode=="train"?split:int(input.size());
     #pragma omp parallel for schedule(dynamic)
     for(int i=start;i<end;i++) data[i]=test(i,input[i]);

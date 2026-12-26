@@ -109,6 +109,12 @@ On 512 fresh boards, 689 maximum-gain interventions changed the move at least on
 
 [Protocol and reproduction](docs/TIMING.md) · [Fresh scores](results/snapshot/scores.csv) · [Forecasts](results/snapshot/predictions.csv)
 
+## 9. Local dynamics versus state snapshots
+
+We estimated a local operator from perturbation responses at steps 2 and 3 and evaluated both approaches on 768 new boards. Across 2,609 first disagreements, exact timing accuracy was **31.47% for snapshots, 28.44% for operator features and 31.35% for both**. Most of the small improvement in joint log loss came from predicting whether a disagreement would occur.
+
+[Derivation and reproduction](docs/OPERATOR.md) · [Scores](results/operator/scores.csv)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.
