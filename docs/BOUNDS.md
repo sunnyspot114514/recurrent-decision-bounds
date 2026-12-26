@@ -36,7 +36,7 @@ This elementary bit-accounting argument shares a geometric functional with arith
 
 ## 4. Precision for contractive scalar recurrences
 
-Consider bits $u_t$ updating $x_0=0$ by $x_t=F_{u_t}(x_{t-1})$. Both maps take $[0,1]$ into itself, are increasing, and have lower and upper secant slopes $0<\lambda\le\rho<1$. Assume $F_0(0)=0$ and $F_1(0)-F_0(1)\ge\gamma>0$. At horizon T the decoder receives an exact threshold chosen from the midpoints between consecutive distinct reachable states and answers whether the final state is strictly above it. Threshold precision is free. There is no claim for a fixed readout with one constant threshold.
+Consider bits $u_t$ updating $x_0=0$ by $x_t=F_{u_t}(x_{t-1})$. Both maps take $[0,1]$ into itself, are increasing, and have lower and upper secant slopes $0<\lambda\le\rho<1$. Assume $F_0(0)=0$ and $F_1(0)-F_0(1)\ge\gamma>0$. At horizon T the decoder receives an exact threshold chosen from the midpoints between consecutive distinct reachable states and answers whether the final state is strictly above it. Threshold precision is free. The proof uses a threshold that can vary with the query.
 
 **History cost.** Two words that last differ at step j have states separated there by at least $\gamma$. Their common suffix leaves separation at least $\gamma\lambda^{T-j}$. All $2^T$ words have distinct response rows, so arbitrary fixed-length encoding needs exactly T bits. Storing the word attains it.
 
@@ -71,4 +71,4 @@ Expand the recurrence and choose each error coordinate opposite to the sign of t
 
 ## 6. Scope and antecedents
 
-The coloring theorem and distinguishable-continuation reasoning are standard tools in zero-error coding and automata theory. The examples, derivations and evaluation code here are working research material. We make no priority claim. See [sources](SOURCES.md).
+The conflict graph follows Witsenhausen’s approach to zero-error coding with side information. The common continuations that distinguish histories follow the Myhill–Nerode criterion. See [sources](SOURCES.md).

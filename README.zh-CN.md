@@ -128,13 +128,16 @@ python3 scripts/check_memory.py
 | [docs/SOURCES.md](docs/SOURCES.md) | 参考资料及适用范围 |
 | [mars/LICENSE](mars/LICENSE) | MarsMV4 材料及衍生评测的上游许可 |
 
-## 研究背景
+## 研究脉络与致谢
 
-本项目将[代数信息复杂度](https://github.com/sunnyspot114514/algebraic-information-complexity)中的表示约束问题延伸到循环系统，引入经典零误差图着色、可区分后续输入和受算术张量几何启发的空间计价方法。
+本项目延续我们的[代数信息复杂度研究](https://github.com/sunnyspot114514/algebraic-information-complexity)，将表示成本与决策联系起来。我们推导了有界误差下的记忆容量、选择性收缩与延迟改选条件，并在 MarsMV4 内部干预实验中检验了这些条件。
 
-## 局限性
+感谢 [MarsMV4 作者团队](https://github.com/evaccorp/MarsMV4/tree/420e29b58196f2a6270bd178c97a2411ea9bc08f)公开黑白棋引擎、CPU 评估器、冠军权重及 Probe 和 L22 评测数据。我们在此基础上生成棋局历史、设计扰动并记录逐步状态和走法。
 
-- 研究草稿尚未经过同行评议或形式化验证，不主张理论首创。
-- 有限结果依赖具体输入域、信息接口、选步规则与数值实现。保持参考模型原决策不能保证决策正确。
-- 对所有循环网络不存在统一的正精度下界。恒定输出任务可以完全不保存历史。
-- 本次没有测量硬件加速、训练成本与对弈棋力。仓库不包含上游权重和二进制程序。MarsMV4 材料及衍生评测适用 [MITNC-1.0](mars/LICENSE)。
+感谢 OpenAI 的《算术张量几何》对空间通信成本建模的启发。决策编码借鉴了 H. S. Witsenhausen 的零误差图着色方法和 Myhill–Nerode 定理中的可区分后续输入。Minhao Liu 的代数计算精度复杂度研究为我们分析表示精度提供了参照。详见[文献与方法来源](docs/SOURCES.md)。
+
+## 结果适用范围
+
+精确界依赖输入域、可用侧信息、选步规则与数值实现。实验以复现参考模型的走法为目标。若任务始终输出同一动作，保存历史所需的信息量为零。
+
+MarsMV4 材料及衍生评测适用 [MITNC-1.0](mars/LICENSE)。复现实验需从上游获取权重，具体步骤见[复现说明](docs/EXPERIMENTS.md)。

@@ -46,7 +46,7 @@ $$
 
 完整数据见 [summary.csv](../results/internal/summary.csv)、[spectrum.csv](../results/internal/spectrum.csv) 和逐步记录 [modes.csv](../results/internal/modes.csv)。原始表的 gap_sensitivity、margin 和 flips 都是终端读出量，同一条轨迹的各步重复记录，不应重复计数。脚本在临时目录添加回调，不改上游源文件。需使用与原实验相同的源码、权重、AVX2/FMA、OpenMP、Python 和 NumPy。
 
-本实验支持存在局部、有限时域的选择性收缩。它不支持整个分差零空间都收缩，也不能证明训练导致了这种结构或跨回合长期记忆。未作原创性优先权声明。
+在单次评估的九步更新中，分差零空间内同时存在收缩和放大方向。这里的选择性收缩描述固定权重下的局部动力学。
 
 ## 对照结果
 

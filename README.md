@@ -128,13 +128,16 @@ python3 scripts/check_memory.py
 | [docs/SOURCES.md](docs/SOURCES.md) | Related work and scope |
 | [mars/LICENSE](mars/LICENSE) | Upstream terms for MarsMV4 material and derived benchmarks |
 
-## Research context
+## Research context and acknowledgments
 
-This project extends [Algebraic Information Complexity](https://github.com/sunnyspot114514/algebraic-information-complexity) to decisions made after a time cut. It uses classical zero-error graph coloring and distinguishable continuations. Arithmetic tensor geometry motivates the spatial accounting.
+We extend our [Algebraic Information Complexity](https://github.com/sunnyspot114514/algebraic-information-complexity) project to decision preservation. We derive bounds on memory under bounded errors, characterize selective contraction and delayed changes in decisions, and test these conditions through interventions inside MarsMV4.
 
-## Limitations
+We thank the [MarsMV4 authors](https://github.com/evaccorp/MarsMV4/tree/420e29b58196f2a6270bd178c97a2411ea9bc08f) for releasing the Othello engine, CPU evaluator, champion weights, and Probe and L22 evaluation data. We used these resources to generate move histories, design perturbations and track states and decisions across updates.
 
-- Working research archive. The mathematical arguments have not undergone peer review or formal proof verification. No priority claim is made.
-- Exact finite results depend on the domain, interface, fixed decision rule and numerical implementation. Preserving reference decisions does not establish their correctness.
-- No universal positive precision bound applies to every recurrent network. A constant output needs zero information.
-- Hardware speed, training costs and full-game strength were not measured. Upstream weights and executables are excluded. The MarsMV4 material and derived benchmarks are subject to [MITNC-1.0](mars/LICENSE).
+We thank OpenAI for the spatial communication model in *Arithmetic Tensor Geometry*. Our decision codes draw on H. S. Witsenhausen’s graph coloring approach to zero-error coding and the distinguishing continuations of the Myhill–Nerode theorem. Minhao Liu’s work on precision complexity informed our study of representation precision. See [sources and methods](docs/SOURCES.md).
+
+## Scope of the results
+
+The exact bounds depend on the input domain, available side information, decision rule and numerical implementation. The experiments measure agreement with the reference policy. A task that always returns one action needs zero bits of history.
+
+The MarsMV4 material and derived benchmarks are subject to [MITNC-1.0](mars/LICENSE). See [reproduction notes](docs/EXPERIMENTS.md) for obtaining the upstream weights.
