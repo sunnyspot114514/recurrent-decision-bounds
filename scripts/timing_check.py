@@ -33,6 +33,11 @@ if has_horizon:
     hz=prefixes(base/'results/horizon/prefixes.csv')
     assert hz[:2404]==seq[:2404] and len(hz)==3172 and len(seq)==3940
     seq+=hz[2404:]
+has_structured=(base/'results/structured/prefixes.csv').exists()
+if has_structured:
+    st=prefixes(base/'results/structured/prefixes.csv')
+    assert st[:2404]==seq[:2404] and len(st)==3172 and len(seq)==4708
+    seq+=st[2404:]
 seen=set()
 for i,prefix in enumerate(seq):
     s=({(3,4),(4,3)},{(3,3),(4,4)})
@@ -40,13 +45,13 @@ for i,prefix in enumerate(seq):
     key=canonical(s)
     if i>=1124:assert key not in seen
     seen.add(key)
-for key in ['timing','snapshot']+(['operator'] if len(seq)>=2404 else [])+(['joint'] if len(seq)>=3172 else [])+(['quadratic'] if has_quad else [])+(['horizon'] if has_horizon else []):
+for key in ['timing','snapshot']+(['operator'] if len(seq)>=2404 else [])+(['joint'] if len(seq)>=3172 else [])+(['quadratic'] if has_quad else [])+(['horizon'] if has_horizon else [])+(['structured'] if has_structured else []):
     root=base/'results'/key
     e=np.loadtxt(root/('early.csv' if key=='timing' else 'eligibility.csv'),delimiter=',')
     if key=='timing':e=e[e[:,0]>=768]
     mask=e[:,5]==e[:,6]
     y=labels(root/'test.csv',e)[mask]
-    pred=np.loadtxt(root/('forecasts.csv' if key=='horizon' else 'predictions.csv'),delimiter=',',skiprows=1)
+    pred=np.loadtxt(root/('forecasts.csv' if key in ('horizon','structured') else 'predictions.csv'),delimiter=',',skiprows=1)
     assert np.array_equal(e[mask,:4],pred[:,:4])
     raw=np.loadtxt(root/'test.csv',delimiter=',').reshape(-1,6,12,7)
     flags=(raw[:,:,:,5]!=raw[:,:,:,6]).transpose(0,2,1).reshape(-1,6)[mask]

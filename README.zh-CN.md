@@ -133,6 +133,12 @@ python3 scripts/return_summary.py
 
 [推导与回放](docs/HORIZON.zh-CN.md) · [首次改选](results/horizon/scores.csv) · [连续预测时长](results/horizon/limits.csv)
 
+## 13. 结构化误差与方向抵消
+
+在 8,716 次干预中，保留传播方向后能保证下一步的样本从 24 次增至 134 次。再加球面外推和单向领先判据，选出 36 局中的 371 次，下一步均未改选。没有分差界能保证连续两步。
+
+[推导与回放](docs/STRUCTURED.zh-CN.md) · [覆盖率](results/structured/summary.csv) · [等报警预算](results/structured/budget.csv)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。

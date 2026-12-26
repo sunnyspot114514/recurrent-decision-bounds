@@ -25,7 +25,8 @@ Key canonical(Othello8State s){
     return best;
 }
 int main(int argc,char** argv){
-    bool horizon=argc==2&&std::string(argv[1])=="horizon";
+    bool structured=argc==2&&std::string(argv[1])=="structured";
+    bool horizon=structured||(argc==2&&std::string(argv[1])=="horizon");
     bool quad=horizon||(argc==2&&std::string(argv[1])=="quad");
     bool joint=argc==2&&std::string(argv[1])=="joint";
     bool extra=argc==2&&std::string(argv[1])=="operator";
@@ -50,7 +51,7 @@ int main(int argc,char** argv){
         }
     }
     assert(n==(quad?3172:joint?2404:extra?1636:1124));
-    std::mt19937_64 rng(horizon?380125:quad?264317:joint?785921:extra?971523:540192);
+    std::mt19937_64 rng(structured?509317:horizon?380125:quad?264317:joint?785921:extra?971523:540192);
     while(n<(quad?3940:joint?3172:extra?2404:1636)){
         auto s=Othello8State::Initial();
         std::string prefix;

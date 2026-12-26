@@ -133,6 +133,12 @@ On 768 fresh MarsMV4 boards, three segments raised exact first-change hits from 
 
 [Proof and replay](docs/HORIZON.md) · [Timing](results/horizon/scores.csv) · [Horizons](results/horizon/limits.csv)
 
+## 13. Structured error and directional cancellation
+
+Signed move contrasts certified one step in 134 of 8,716 interventions, up from 24 with independent balls. Adding sphere projection and a one-sided winner test selected 371 trials from 36 boards. All were stable at the next step. No margin envelope certified two consecutive steps.
+
+[Derivation and replay](docs/STRUCTURED.md) · [Coverage](results/structured/summary.csv) · [Matched budgets](results/structured/budget.csv)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.
