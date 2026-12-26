@@ -127,6 +127,12 @@ Across 2,684 first changes on 768 new boards, frozen-operator timing accuracy ro
 
 [Quadratic criterion and experiments](docs/QUADRATIC.md) · [Scores](results/quadratic/scores.csv) · [Matched budgets](results/quadratic/budget.csv)
 
+## 12. Segmented dynamics and the robust prediction horizon
+
+On 768 fresh MarsMV4 boards, three segments raised exact first-change hits from 280 to 352 of 2,763. The classifier hit 604 at the same alert count. The segmented forecast stayed correct for 3.80 steps on average. A separate calibrated state-ball model certified one step in only 18 of 8,786 trials.
+
+[Proof and replay](docs/HORIZON.md) · [Timing](results/horizon/scores.csv) · [Horizons](results/horizon/limits.csv)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.

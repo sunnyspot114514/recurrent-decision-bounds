@@ -127,6 +127,12 @@ python3 scripts/return_summary.py
 
 [二阶判据与实验](docs/QUADRATIC.zh-CN.md) · [完整评分](results/quadratic/scores.csv) · [等报警预算](results/quadratic/budget.csv)
 
+## 12. 分段时变动力学与可保证的预测时长
+
+在 768 个新棋局的 2,763 次改选中，三段模型将单段的 280 次精确命中提高到 352 次，等报警预算分类器命中 604 次。三段模型平均连续判断正确 3.80 步。另行校准的状态球模型在 8,786 次干预中仅有 18 次能保证一步。
+
+[推导与回放](docs/HORIZON.zh-CN.md) · [首次改选](results/horizon/scores.csv) · [连续预测时长](results/horizon/limits.csv)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。
