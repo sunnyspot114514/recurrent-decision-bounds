@@ -151,6 +151,12 @@ python3 scripts/return_summary.py
 
 [定理与回放](docs/FIBER.zh-CN.md) · [配对审计](results/fiber/summary.csv) · [曲率比较](results/fiber/forecast.csv)
 
+## 16. 首尾观测需要保留多少小数位？
+
+首尾分差保留 8 个二进制小数位时，量化格校正在 335 个满列秩棋盘中找到 **21 次同码中途改选**，这 21 个棋盘的量化差分矩阵也均满秩。在其余 433 个棋盘上，旧校正法仍然更强（208 比 31）。本节研究观测精度，分别给出仿射判据和带非线性余项的界。
+
+[推导与回放](docs/NUMERICAL.zh-CN.md) · [精度扫描](results/numerical/observability.csv) · [方法对比](results/numerical/comparison.csv)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。

@@ -151,6 +151,12 @@ On 433 of 768 boards with a nonzero numerical endpoint kernel, constrained corre
 
 [Theorem and replay](docs/FIBER.md) · [Paired audit](results/fiber/summary.csv) · [Curvature](results/fiber/forecast.csv)
 
+## 16. How many fractional bits distinguish endpoint observations?
+
+At eight fractional bits, cell-aware correction found **21 hidden divergences on 335 boards** with full-column-rank endpoint derivatives. All 21 retained measured rank 24 even after quantizing the finite-difference observations. On the other 433 boards the previous correction remained stronger (208 vs 31). The bounds describe the observation channel and affine approximation, with explicit nonlinear remainder terms.
+
+[Derivation and replay](docs/NUMERICAL.md) · [Precision sweep](results/numerical/observability.csv) · [Comparison](results/numerical/comparison.csv)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.
