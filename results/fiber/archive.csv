@@ -1,0 +1,7 @@
+radius,method,trials,keep,hidden,boards_different_count
+0.5,high,866,760,214,0
+1.0,high,866,648,257,0
+0.5,low,866,834,131,0
+1.0,low,866,757,200,0
+0.5,archived_random,866,812,177,-1
+1.0,archived_random,866,750,251,-1

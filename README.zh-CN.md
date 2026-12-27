@@ -145,6 +145,12 @@ python3 scripts/return_summary.py
 
 [时间界与回放](docs/CROSSING.zh-CN.md) · [等报警预算](results/crossing/scores.csv) · [步号对照](results/crossing/controlled.csv)
 
+## 15. 首尾分差近似不变的有限幅度翻转
+
+768 个棋盘中有 433 个首尾数值核非零。定向校正的 1,732 次干预中，**597 次在首尾全部分差漂移不超过 0.001 时中途改选**。流形二阶修正在半径 0.5 时改善离线判断，半径 1 时增益区间包含零。尚未认证模型的全域曲率界。
+
+[定理与回放](docs/FIBER.zh-CN.md) · [配对审计](results/fiber/summary.csv) · [曲率比较](results/fiber/forecast.csv)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。

@@ -145,6 +145,12 @@ At 2,911 alerts each, adding signed margins and speed raised exact hits from 527
 
 [Timing theorem and replay](docs/CROSSING.md) · [Equal budgets](results/crossing/scores.csv) · [Step controls](results/crossing/controlled.csv)
 
+## 15. Finite flips with nearly unchanged endpoint margins
+
+On 433 of 768 boards with a nonzero numerical endpoint kernel, constrained corrections produced **597 intermediate divergences in 1,732 attempts** with all endpoint gap changes ≤0.001. The geometric quadratic approximation improved retrospective classification at radius 0.5. At radius 1 the interval included zero. These observations do not certify the model's curvature bounds.
+
+[Theorem and replay](docs/FIBER.md) · [Paired audit](results/fiber/summary.csv) · [Curvature](results/fiber/forecast.csv)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.
