@@ -169,6 +169,12 @@ Across 128 boards at eight fractional bits, absolute contributions flagged 37 bo
 
 [Proof and audit](docs/REACH.md) · [Data](results/reach)
 
+## 19. Cross-head amplification and selective damping
+
+On 768 new boards, cross-head regression cut spin response squared error by 36.6% versus independent blocks. It timed 255 versus 262 changes at 2,389 alerts. Damping only directions invisible to the remaining scores preserved every predicted first-change time.
+
+[Proof and replay](docs/COUPLED.md) · [Scores](results/coupled/scores.csv)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.

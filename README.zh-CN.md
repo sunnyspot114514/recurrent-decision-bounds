@@ -169,6 +169,12 @@ python3 scripts/return_summary.py
 
 [证明与验证](docs/REACH.zh-CN.md) · [数据](results/reach)
 
+## 19. 跨头放大与选择性耗散
+
+在 768 个新棋盘上，跨头回归相对逐头回归降低了 36.6% 的自旋响应平方误差。统一报警 2389 次后，分别精确命中 255 和 262 次。只衰减未来分数看不到的方向时，所有预测的首次改选时刻保持不变。
+
+[证明与复验](docs/COUPLED.zh-CN.md) · [结果](results/coupled/scores.csv)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。
