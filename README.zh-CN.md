@@ -157,6 +157,12 @@ python3 scripts/return_summary.py
 
 [推导与回放](docs/NUMERICAL.zh-CN.md) · [精度扫描](results/numerical/observability.csv) · [方法对比](results/numerical/comparison.csv)
 
+## 17. 内部状态舍入与首尾观测精度
+
+在 768 个棋盘上，内部状态保留 8 个二进制小数位时，每步舍入有 **34 次隐匿翻转**，只在第 3 步舍入有 11 次。前 64 个棋盘穷举 512 种组合找到 7 个受影响棋盘，只测每步舍入找到 2 个。理论区分独立误差盒与真实可达轨迹。
+
+[证明与回放](docs/ROUNDING.zh-CN.md) · [精度扫描](results/rounding/summary.csv) · [组合审计](results/rounding/mask_summary.csv)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。

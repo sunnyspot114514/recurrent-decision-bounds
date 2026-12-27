@@ -157,6 +157,12 @@ At eight fractional bits, cell-aware correction found **21 hidden divergences on
 
 [Derivation and replay](docs/NUMERICAL.md) · [Precision sweep](results/numerical/observability.csv) · [Comparison](results/numerical/comparison.csv)
 
+## 17. Internal rounding and endpoint resolution
+
+Rounding the recurrent state to eight fractional bits after every update yielded **34 hidden flips on 768 boards** versus 11 with one rounding at step 3. Testing all 512 rounding schedules on 64 boards identified seven affected boards, versus two for uniform rounding. The theory separates independent error boxes from realizable trajectories.
+
+[Proof and replay](docs/ROUNDING.md) · [Precision sweep](results/rounding/summary.csv) · [Schedule audit](results/rounding/mask_summary.csv)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.
