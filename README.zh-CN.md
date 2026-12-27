@@ -163,6 +163,12 @@ python3 scripts/return_summary.py
 
 [证明与回放](docs/ROUNDING.zh-CN.md) · [精度扫描](results/rounding/summary.csv) · [组合审计](results/rounding/mask_summary.csv)
 
+## 18. 哪些舍入路径真正可达？
+
+128 盘、内部 8 位小数下，绝对值界标记 37 盘可能中途翻转，保留符号后降到 29 盘，再保留四步历史降到 17 盘，穷举确认 13 盘。要求首尾分差的 5 位小数编码一致时，按前六步开关细分凸包把 5 个候选缩到实际的 2 盘。制表仍需离线重放。
+
+[证明与验证](docs/REACH.zh-CN.md) · [数据](results/reach)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。

@@ -163,6 +163,12 @@ Rounding the recurrent state to eight fractional bits after every update yielded
 
 [Proof and replay](docs/ROUNDING.md) · [Precision sweep](results/rounding/summary.csv) · [Schedule audit](results/rounding/mask_summary.csv)
 
+## 18. Which rounding paths are reachable?
+
+Across 128 boards at eight fractional bits, absolute contributions flagged 37 boards for possible intermediate loss. Keeping signs reduced this to 29, four steps of history to 17, and exhaustive replay to 13. With five fractional bits of endpoint observation, splitting the global hull by six initial switches reduced five candidates to the two verified boards. The tables require offline replay.
+
+[Proof and audit](docs/REACH.md) · [Data](results/reach)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.
