@@ -175,6 +175,14 @@ On 768 new boards, cross-head regression cut spin response squared error by 36.6
 
 [Proof and replay](docs/COUPLED.md) · [Scores](results/coupled/scores.csv)
 
+## 20. Nonlinear transport from two local updates
+
+On 768 new boards, a quadratic surrogate trained on 64 boards timed 354 changes at 3,419 alerts. Only 66 came after the training horizon, versus 134 for the full three-segment model. [ICWM study and reproduction](icwm/README.md)
+
+## 21. Which two updates should a local model observe?
+
+Moving one training observation from update 5 to 7 raised late hits from 54 to 98 but cost 50 exact hits overall on 768 additional boards. Matching coverage removed most of the spacing effect. [Sampling study](icwm/SAMPLING.md) · [Scores](icwm/confirm/sampling_scores.csv)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.

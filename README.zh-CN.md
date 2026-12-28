@@ -175,6 +175,14 @@ python3 scripts/return_summary.py
 
 [证明与复验](docs/COUPLED.zh-CN.md) · [结果](results/coupled/scores.csv)
 
+## 20. 从两步局部更新外推非线性路径
+
+在 768 个新棋盘上，用 64 个棋盘训练的二次代理在 3,419 次报警中准确命中 354 次。超出训练时域后只命中 66 次，完整三段法命中 134 次。[ICWM 研究与复现](icwm/README.zh-CN.md)
+
+## 21. 局部模型应该观察哪两步？
+
+新增 768 个棋盘上，将一次训练观测从第 5 步移至第 7 步，晚期命中从 54 增至 98，总命中减少 50 次。匹配阶段覆盖后，采样间隔的影响很小。[采样实验](icwm/SAMPLING.md) · [结果](icwm/confirm/sampling_scores.csv)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。
