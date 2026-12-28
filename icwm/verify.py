@@ -70,3 +70,19 @@ for folder in ['replay','fresh','confirm']:
     assert np.allclose(diag['free_mse'],diag['reset_mse']+diag['propagation_mse']+diag['cross'])
     assert (diag['propagation_mse'][diag['step']==4]==0).all()
 print('Confirmed three disjoint test sets, balanced exposure and error identities.')
+d=boards('holdout')
+assert a[:2404]==d[:2404] and not (set(a)|set(b)|set(c))&set(d[2404:])
+from active import plans
+for folder in ['replay','fresh','confirm','holdout']:
+    f=Path(folder)
+    alloc=np.genfromtxt(f/'allocation.csv',delimiter=',',names=True)
+    for name,s in plans(alloc['pressure'].reshape(64,13)[:,1:]):
+        assert np.array_equal(s.ravel(),alloc[name])
+    z=np.load(f/'active.npz')
+    meta=z['ids']
+    for name in z.files[1:]:
+        first,rank,best=z[name].T
+        assert np.array_equal(np.sort(rank),np.arange(len(rank)))
+        assert np.all((4<=first)&(first<=10)) and np.all((4<=best)&(best<=9))
+    assert np.array_equal(meta,np.load(f/'reference.npz')['ids'])
+print('Verified fourth split, paired schedules and ranks.')

@@ -48,3 +48,9 @@ On a third set of 768 held-out boards, replacing update 5 with update 7 raised e
 Each short learner uses 64 boards and 1,664 transitions. Balanced rows average three separate assignments. Each method issues 3,419 alerts. Late training targets require deeper engine runs. They test transfer across boards at known stages. Only the first row learns exclusively from the first two updates.
 
 [Design and diagnostics](SAMPLING.md) · [Confirmation scores](confirm/sampling_scores.csv) · [Paired differences](confirm/sampling_pairs.csv)
+
+## 4. Can the cut margin guide sampling?
+
+Across four splits, selecting the earlier training observation by relative margin loss timed 1,347 changes, compared with 1,343.875 on average under eight randomized assignments. On the new 768-board holdout, the higher-pressure sign changed first in 49.17% of untied pairs. Fitting separate phase maps on the same samples gained 181 hits over a shared map.
+
+[Protocol and limitations](ACTIVE.md) · [Holdout results](holdout/active_scores.csv) · [Paired contrasts](active_summary.csv)

@@ -183,6 +183,10 @@ On 768 new boards, a quadratic surrogate trained on 64 boards timed 354 changes 
 
 Moving one training observation from update 5 to 7 raised late hits from 54 to 98 but cost 50 exact hits overall on 768 additional boards. Matching coverage removed most of the spacing effect. [Sampling study](icwm/SAMPLING.md) · [Scores](icwm/confirm/sampling_scores.csv)
 
+## 22. Can early margin loss guide sampling?
+
+Across 3,072 test boards the margin rule gained 0.03 percentage points over randomized allocation. Separate phase maps gained 1.69 points over a shared map on the same observations. [Paired experiment](icwm/ACTIVE.md) · [New holdout](icwm/holdout/active_scores.csv)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.

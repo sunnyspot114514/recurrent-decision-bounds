@@ -183,6 +183,10 @@ python3 scripts/return_summary.py
 
 新增 768 个棋盘上，将一次训练观测从第 5 步移至第 7 步，晚期命中从 54 增至 98，总命中减少 50 次。匹配阶段覆盖后，采样间隔的影响很小。[采样实验](icwm/SAMPLING.md) · [结果](icwm/confirm/sampling_scores.csv)
 
+## 22. 早期分差损失能否指导采样？
+
+在 3,072 个测试棋盘上，按分差选样相对随机分配仅提高 0.03 个百分点。对相同样本按阶段拟合，相对单一映射提高 1.69 个百分点。[配对实验](icwm/ACTIVE.md) · [新增留出集](icwm/holdout/active_scores.csv)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。

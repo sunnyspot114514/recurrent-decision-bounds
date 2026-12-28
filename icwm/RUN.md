@@ -72,3 +72,23 @@ python3 diagnostic.py "$tmp" "$split"
 ```
 
 Sampling uses full training archives to select two transitions per trajectory. On held-out boards the sampling forecaster uses only early_ID.bin states, cut metadata and the original cut-based prediction check. sampling.npz stores identifiers and three integers per method and trial (first strict crossing or 10, zero-based risk rank, minimum-margin time). The diagnostic separately reads test_ID.bin after scoring. Confirm uses seed 20261230. Reported balanced counts average three separate fits. Sampling results use the same first 64 boards throughout.
+
+## 4. Sensitivity allocation / 主动选样
+
+For an offline check, from icwm run the following.
+
+```bash
+python3 active_score.py replay fresh confirm holdout
+python3 active_summary.py
+python3 verify.py
+```
+
+For engine reproduction extend the loop in section 3 to replay fresh confirm holdout, using holdout.sh for the fourth set (seed 20261231). Its exclusion set includes the other three splits. Run active.py after full.sh has completed. It uses only the 64 training boards for fitting and test states at step 3. Run the following within the loop after sampling.py and score.py. Run active_summary.py and verify.py once after the loop.
+
+```bash
+python3 active.py "$tmp" "$split"
+python3 active_score.py "$split"
+python3 pressure_check.py "$tmp" "$split"
+```
+
+Allocation files contain training schedules; active.npz uses the same rank format as sampling.npz. The first 64 training boards are shared, so all four allocation files must match byte for byte. The separate pressure diagnostic reads labels only for scoring. Set OPENBLAS_NUM_THREADS=1 as in section 2. The original holdout allocation used the identical first 64 records while remaining baseline data were being prepared.
