@@ -199,6 +199,12 @@ MarsMV4 and HexODE S7/S8 yielded 27 fixed-pair counterexamples, 25 followed by r
 
 [Derivation and replication](control/README.md) · [Matched Mars comparison](control/results/mars_comparison.csv) · [S8 witnesses](control/results/s8_witness.csv)
 
+## 25. Does forecasting direction improve timing?
+
+On new boards, predicted directions tracked responses better than frozen directions in all three engines. Exact first-change hits changed by +5, −3 and +4 versus previous classifiers at matched budgets. On Mars, replacing both clean move order and sorted scores removed 2,064 timing-class errors in a separate retrospective diagnostic.
+
+[Results and replication](direction/README.md)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.

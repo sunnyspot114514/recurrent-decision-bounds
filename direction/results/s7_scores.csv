@@ -1,0 +1,11 @@
+split,method,eligible,events,recovered,late,budget,hits,recovered_hits,late_hits,no_event_alerts,nll
+prior,previous,565,163,121,52,141,52,45,0,71,0.7755245
+prior,scale,565,163,121,52,141,47,37,0,74,0.8036682
+prior,frozen,565,163,121,52,141,41,32,0,71,0.8296295
+prior,shifted,565,163,121,52,141,48,39,0,71,0.8208814
+prior,forecast,565,163,121,52,141,46,36,0,74,0.8093548
+fresh,previous,542,164,123,63,135,48,39,0,64,0.8301169
+fresh,scale,542,164,123,63,135,44,39,0,66,0.8242501
+fresh,frozen,542,164,123,63,135,44,38,0,64,0.8457399
+fresh,shifted,542,164,123,63,135,47,40,0,64,0.8444397
+fresh,forecast,542,164,123,63,135,45,39,0,60,0.8285382

@@ -1,0 +1,13 @@
+split,metric,forecast_minus,delta,lo,hi
+prior,hit_recall,previous,-0.03681,-0.107703,0.033154
+prior,hit_recall,scale,-0.006135,-0.055564,0.040541
+prior,hit_recall,frozen,0.030675,-0.03615,0.103659
+prior,hit_recall,shifted,-0.01227,-0.0658,0.037975
+prior,mean_cosine,frozen,0.121421,0.112496,0.130372
+prior,mean_cosine,shifted,0.133619,0.124817,0.142763
+fresh,hit_recall,previous,-0.018293,-0.07568,0.037037
+fresh,hit_recall,scale,0.006098,-0.030125,0.042556
+fresh,hit_recall,frozen,0.006098,-0.053574,0.06962
+fresh,hit_recall,shifted,-0.012195,-0.055174,0.032478
+fresh,mean_cosine,frozen,0.12472,0.114538,0.134977
+fresh,mean_cosine,shifted,0.132898,0.123371,0.142632

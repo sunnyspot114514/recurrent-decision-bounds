@@ -199,6 +199,12 @@ MarsMV4 和 HexODE S7、S8 共出现 27 条固定竞争对反例，25 条在末�
 
 [推导和复验](control/README.zh-CN.md) · [Mars 同环境比较](control/results/mars_comparison.csv) · [S8 反例](control/results/s8_witness.csv)
 
+## 25. 方向估得更准，首次改选能报得更准吗？
+
+三个模型的新棋盘上，预测方向都比冻结方向更接近真实响应。等预算首次改选命中相对旧分类器分别变化 +5、−3、+4。单独的事后诊断中，同时校正干净排名和分数使 Mars 的时刻分类错误减少 2,064 次。
+
+[推导、结果与复现](direction/README.zh-CN.md)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。

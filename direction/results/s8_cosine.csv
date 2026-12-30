@@ -1,0 +1,7 @@
+split,method,h1,h2,h3
+prior,frozen,-0.023286,0.009278,-0.013318
+prior,shifted,0.00437,0.001893,-0.006625
+prior,forecast,0.18918,0.116537,0.094273
+fresh,frozen,-0.019375,0.030194,-0.023886
+fresh,shifted,0.007897,-0.003344,-0.00428
+fresh,forecast,0.187899,0.0952,0.102368
