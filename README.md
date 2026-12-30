@@ -205,6 +205,12 @@ On new boards, predicted directions tracked responses better than frozen directi
 
 [Results and replication](direction/README.md)
 
+## 26. First changes under moving decision boundaries
+
+Across two new MarsMV4 panels, joint ranking and gap scenarios raised exact hits from 452 to 489 and 428 to 492. Shifting the pairing gave 502 and 493. Neither HexODE model gained exact hits with the joint method over the original classifier.
+
+[Theory, controls and replication](moving/README.md)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.

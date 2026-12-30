@@ -1,0 +1,17 @@
+method,subset,previous_list_events,new_list_events,previous_hits,clock_only_hits,list_only_hits,both_hits,clock_recall_delta,lo,hi
+previous,all,57,57,36,36,36,36,0.0,0.0,0.0
+previous,late,21,21,0,0,0,0,0.0,0.0,0.0
+scale,all,57,56,36,35,39,38,-0.006993,-0.0232558,0.0
+scale,late,21,17,0,0,0,0,0.0,0.0,0.0
+forecast,all,57,61,36,36,45,43,0.0,0.0,0.0
+forecast,late,21,16,0,0,0,0,0.0,0.0,0.0
+point,all,57,57,36,36,40,40,0.0,-0.0208333,0.0209827
+point,late,21,16,0,1,0,1,0.0222222,0.0,0.075
+identity,all,57,59,36,35,42,40,-0.006993,-0.0232592,0.0
+identity,late,21,16,0,0,0,0,0.0,0.0,0.0
+gap,all,57,61,36,33,43,39,-0.020979,-0.0486111,0.0
+gap,late,21,17,0,0,1,0,0.0,0.0,0.0
+decoupled,all,57,61,36,33,41,38,-0.020979,-0.047619,0.0
+decoupled,late,21,19,0,0,0,0,0.0,0.0,0.0
+joint,all,57,55,36,33,39,36,-0.020979,-0.0465116,0.0
+joint,late,21,16,0,0,0,0,0.0,0.0,0.0
