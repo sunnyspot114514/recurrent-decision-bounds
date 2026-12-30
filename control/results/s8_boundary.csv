@@ -1,0 +1,3 @@
+group,events,strictly_decreasing_norm,smaller_score_norm,smaller_margin,clean_winner_moved,smaller_score_no_margin_shrink,clean_tie,both_norms_smaller,fixed_pair
+all,150,146,150,111,87,39,0,150,13
+recovered,121,117,121,85,71,36,0,121,12

@@ -193,6 +193,12 @@ Independent SU(2) and SO(3) fits returned identical first-change predictions on 
 
 [Proof and reproduction](docs/LIFT.md) · [Fresh scores](results/lift/fresh/scores.csv) · [Timing quotas](results/lift/fresh/quota.csv)
 
+## 24. Can a shrinking perturbation reverse a larger lead?
+
+MarsMV4 and HexODE S7/S8 yielded 27 fixed-pair counterexamples, 25 followed by recovery. At two response coordinates per legal move, balanced reduction changed 313/8,781, 0/565 and 1/530 unforced timing classes relative to the full linear surrogate. Classifiers still achieved more exact hits on the engines.
+
+[Derivation and replication](control/README.md) · [Matched Mars comparison](control/results/mars_comparison.csv) · [S8 witnesses](control/results/s8_witness.csv)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.

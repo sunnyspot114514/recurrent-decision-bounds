@@ -193,6 +193,12 @@ python3 scripts/return_summary.py
 
 [推导与复验](docs/LIFT.zh-CN.md) · [新集成绩](results/lift/fresh/scores.csv) · [时刻配额对照](results/lift/fresh/quota.csv)
 
+## 24. 扰动变小，为什么仍能推翻更大的领先优势？
+
+MarsMV4 和 HexODE S7、S8 共出现 27 条固定竞争对反例，25 条在末步恢复。每格保留两个扰动响应坐标后，平衡降阶与完整线性代理的首次改选类别分歧分别为 313/8781、0/565、1/530。预测真实引擎时，分类器仍命中更多。
+
+[推导和复验](control/README.zh-CN.md) · [Mars 同环境比较](control/results/mars_comparison.csv) · [S8 反例](control/results/s8_witness.csv)
+
 ## 方法与复现
 
 使用 Python 3.10 及以上版本，不开启 -O。仅最后两条命令需要 NumPy。重新训练会覆盖已保存的检查点。

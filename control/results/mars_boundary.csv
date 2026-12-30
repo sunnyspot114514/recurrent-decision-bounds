@@ -1,0 +1,3 @@
+group,events,strictly_decreasing_norm,smaller_score_norm,smaller_margin,clean_winner_moved,smaller_score_no_margin_shrink,clean_tie,both_norms_smaller,fixed_pair
+all,2629,0,1172,2577,1723,9,0,744,2
+recovered,2061,0,892,2024,1325,6,0,629,1
