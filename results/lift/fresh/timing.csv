@@ -1,0 +1,13 @@
+ranker,step,events,selected_events,called,hits,classifier_time_hits
+lift,4,725,302,550,107,269
+lift,5,598,226,727,52,106
+lift,6,371,174,695,57,0
+lift,7,305,101,176,7,0
+lift,8,292,108,152,9,0
+lift,9,249,68,89,4,0
+classifier,4,725,372,1856,343,343
+classifier,5,598,242,533,80,80
+classifier,6,371,156,0,0,0
+classifier,7,305,104,0,0,0
+classifier,8,292,103,0,0,0
+classifier,9,249,82,0,0,0

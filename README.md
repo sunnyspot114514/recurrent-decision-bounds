@@ -187,6 +187,12 @@ Moving one training observation from update 5 to 7 raised late hits from 54 to 9
 
 Across 3,072 test boards the margin rule gained 0.03 percentage points over randomized allocation. Separate phase maps gained 1.69 points over a shared map on the same observations. [Paired experiment](icwm/ACTIVE.md) · [New holdout](icwm/holdout/active_scores.csv)
 
+## 23. Does the sign of a spinor change a forecast?
+
+Independent SU(2) and SO(3) fits returned identical first-change predictions on 17,510 eligible interventions. At 2,389 alerts on 768 fresh boards, both timed 236 changes exactly. The classifier timed 423 but called only steps 4 and 5. Replacing AVX2 precession with a quaternion action also preserved all 4,608 tested clean moves.
+
+[Proof and reproduction](docs/LIFT.md) · [Fresh scores](results/lift/fresh/scores.csv) · [Timing quotas](results/lift/fresh/quota.csv)
+
 ## Methods and reproducibility
 
 Use Python 3.10+ without -O. Only the final two commands require NumPy. Training regenerates the saved checkpoints.
